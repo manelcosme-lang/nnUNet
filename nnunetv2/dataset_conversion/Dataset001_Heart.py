@@ -40,9 +40,7 @@ if args.teste is not None and not args.teste.expanduser().is_dir():
     sys.exit(f"[ERRO] Pasta de teste não encontrada: {args.teste}")
 
 
-# =============================================================================
-# PARTE 1: organizar os dados de treino (o antigo organize_dataset.py)
-# =============================================================================
+# PARTE 1: organizar os dados de treino 
 
 # Padrão dos ficheiros originais: ct_train_1001_image.nii.gz / ct_train_1001_label.nii.gz
 pattern = re.compile(r"ct_train_(\d+)_(image|label)\.nii\.gz")
@@ -118,11 +116,7 @@ print(f"\ndataset.json criado em: {dataset_dir / 'dataset.json'}")
 print(f"Estrutura pronta em: {dataset_dir}")
 
 
-# =============================================================================
-# PARTE 2: organizar os dados de teste (NOVO)
-# Mesma lógica da PARTE 1, para os ficheiros ct_test_XXXX. As imagens vão para
-# imagesTs; os labels de teste, se existirem, vão para labelsTs.
-# =============================================================================
+# PARTE 2: organizar os dados de teste. As imagens vão para imagesTs; os labels de teste, se existirem, vão para labelsTs.
 
 labels_ts = dataset_dir / "labelsTs"
 
@@ -157,13 +151,9 @@ if args.teste is not None:
             print(f"  {files['label'].name} -> {new_name}.nii.gz")
 
 
-# =============================================================================
-# PARTE 3: remapear os labels (o antigo remap_labels.py)
-# Troca os códigos do MM-WHS (205, 420, ...) pelos valores seguidos 0 a 7 que o
-# nnU-Net exige. Os códigos foram escolhidos pelos autores do dataset e não são
-# intensidades; a troca não muda a forma das estruturas.
-# Corre sobre as cópias feitas nas partes 1 e 2: os ficheiros originais não são alterados.
-# =============================================================================
+# PARTE 3: Troca os códigos do MM-WHS (205, 420, ...) pelos valores seguidos 0 a 7 que o
+# nnU-Net exige. Corre sobre as cópias feitas nas partes 1 e 2: os ficheiros originais não são alterados.
+
 
 MAPPING = {0: 0, 205: 1, 420: 2, 500: 3, 550: 4, 600: 5, 820: 6, 850: 7}
 NEW_VALUES = set(MAPPING.values())
